@@ -1,0 +1,207 @@
+# Gemini Destekli İngilizce Kelime Pratik Web Uygulaması
+
+## React + FastAPI + PostgreSQL (Auth Yok)
+
+## TAM PROJE PLANI
+
+---
+
+## 1. Projenin Amacı
+
+* Kullanıcılara İngilizce kelime pratiği yaptıran web uygulaması geliştirmek
+* İçeriği Google Gemini API ile dinamik olarak üretmek
+* Kullanıcı girişi olmayan, sade ve AI-odaklı bir yapı kurmak
+* Frontend ve backend’i net şekilde ayırmak
+
+---
+
+## 2. Genel Mimari
+
+* Frontend: React (Vite)
+* Backend: FastAPI (Python)
+* Veritabanı: PostgreSQL
+* AI Servisi: Google Gemini API
+
+```
+React (UI)
+   ↓ REST API
+FastAPI (Backend)
+   ↓
+Gemini API + PostgreSQL
+```
+
+* Tüm AI ve veri işlemleri backend’de
+* Frontend sadece API tüketir
+* Stateless yapı (kullanıcı verisi tutulmaz)
+
+---
+
+## 3. Temel Özellikler
+
+* Seviye bazlı kelime üretimi (A1–C1)
+* Kelime tanımı (definition)
+* Örnek cümle
+* Çoktan seçmeli quiz
+* Anında doğru / yanlış geri bildirimi
+* Minimal ve sade kullanıcı arayüzü
+
+---
+
+## 4. Teknoloji Seçimleri ve Gerekçeleri
+
+### React (Vite)
+
+* Hızlı geliştirme
+* Component tabanlı yapı
+* Backend’den bağımsız frontend
+
+### FastAPI
+
+* Async ve yüksek performans
+* Otomatik Swagger dokümantasyonu
+* AI servis entegrasyonu için ideal
+
+### PostgreSQL
+
+* Yapılandırılmış ve güvenilir veri modeli
+* İleride analiz ve genişletme imkânı
+
+### Gemini API
+
+* Seviye uyarlamalı içerik üretimi
+* JSON çıktıya uygun
+* Quiz ve örnek cümle üretimi
+
+---
+
+## 5. Katman Bazlı Sorumluluklar
+
+### Frontend
+
+* Practice ekranı
+* Kelime, tanım, örnek cümle ve quiz gösterimi
+* Kullanıcı cevabını alma
+* Doğru / yanlış geri bildirimi
+
+### Backend
+
+* REST endpoint’ler
+* Gemini prompt yönetimi
+* AI response doğrulama
+* Veritabanına kayıt
+
+---
+
+## 6. API Tasarımı (Özet)
+
+* `GET /practice`
+
+  * Gemini’den yeni kelime ve quiz üretir
+  * Veritabanına kaydeder
+  * Frontend’e JSON döner
+
+---
+
+## 7. Veri Modeli (Özet)
+
+### words
+
+* word
+* definition
+* example_sentence
+* level
+* created_at
+
+### quizzes
+
+* word_id
+* question
+* options
+* correct_answer
+
+---
+
+## 8. AI Prompt Stratejisi
+
+* Seviye bilgisi backend’den parametre olarak verilir
+* Gemini’den yalnızca JSON formatında cevap istenir
+* Yanıt backend’de parse ve validate edilir
+
+**Prompt İçeriği**
+
+* 1 kelime
+* Kısa tanım
+* 1 örnek cümle
+* 1 çoktan seçmeli quiz
+
+---
+
+## 9. Ortam Değişkenleri
+
+* `GEMINI_API_KEY`
+* `DATABASE_URL`
+
+---
+
+## 10. Geliştirme Aşamaları
+
+### Faz 1 – Altyapı
+
+* React (Vite) projesi oluşturma
+* FastAPI kurulumu
+* PostgreSQL bağlantısı
+
+### Faz 2 – AI Entegrasyonu
+
+* Gemini servis katmanı
+* Prompt tasarımı
+* JSON response işleme
+
+### Faz 3 – Practice Akışı
+
+* Practice endpoint
+* Frontend practice ekranı
+* Quiz cevap kontrolü
+
+### Faz 4 – Stabilizasyon
+
+* Error handling
+* Prompt iyileştirme
+* UI sadeleştirme
+
+---
+
+## 11. Yayına Alma Planı
+
+### Frontend
+
+* Vercel
+* Netlify
+
+### Backend
+
+* Railway
+* Render
+* Fly.io
+
+### Database
+
+* Neon PostgreSQL
+* Supabase PostgreSQL
+
+---
+
+## 12. Projenin Kazanımları
+
+* AI destekli gerçek bir ürün
+* Temiz REST API mimarisi
+* Frontend–Backend ayrımı
+* CV’de güçlü ve açıklanabilir proje
+
+---
+
+## 13. Genel Özet
+
+Bu proje;
+**React + FastAPI + PostgreSQL + Gemini** kullanılarak,
+kullanıcı girişi olmadan, sade ama profesyonel bir İngilizce kelime pratik web uygulaması geliştirmeyi hedefler.
